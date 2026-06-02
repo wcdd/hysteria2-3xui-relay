@@ -2,8 +2,6 @@
 
 一键在**落地服务器**部署 Hysteria2 服务端，给 **3x-ui** 当出站中转用。专为**高抖动、高丢包**的跨境线路优化：QUIC + Brutal 拥塞控制，把随机丢包当噪声直接无视，不像 TCP 一丢包就掉速。
 
-> ⚠️ 把本文所有命令里的 `YOUR_GH` 换成你自己的 GitHub 用户名（仓库名默认为 `hysteria2-3xui-relay`，分支默认 `main`）。
-
 ---
 
 ## 这是什么 / 架构
@@ -45,19 +43,19 @@
 非 root 先 `sudo -i`，然后一行跑：
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/YOUR_GH/hysteria2-3xui-relay/main/install.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/wcdd/hysteria2-3xui-relay/main/install.sh)
 ```
 
 想自定义端口/带宽/混淆，用环境变量（一行内传）：
 
 ```bash
 PORT=8443 UP_MBPS=20 DOWN_MBPS=50 ENABLE_OBFS=true \
-  bash <(curl -fsSL https://raw.githubusercontent.com/YOUR_GH/hysteria2-3xui-relay/main/install.sh)
+  bash <(curl -fsSL https://raw.githubusercontent.com/wcdd/hysteria2-3xui-relay/main/install.sh)
 ```
 
 > 不想用进程替换的话，也可以下载后运行：
 > ```bash
-> curl -fsSL https://raw.githubusercontent.com/YOUR_GH/hysteria2-3xui-relay/main/install.sh -o install.sh
+> curl -fsSL https://raw.githubusercontent.com/wcdd/hysteria2-3xui-relay/main/install.sh -o install.sh
 > sudo UP_MBPS=20 DOWN_MBPS=50 bash install.sh
 > ```
 
@@ -80,7 +78,7 @@ sudo apt install -y iperf3 && iperf3 -s
 再在**前置（3x-ui）服务器**上跑：
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/YOUR_GH/hysteria2-3xui-relay/main/measure.sh) <落地服务器IP>
+bash <(curl -fsSL https://raw.githubusercontent.com/wcdd/hysteria2-3xui-relay/main/measure.sh) <落地服务器IP>
 ```
 
 它会自动测双向吞吐、按 70% 算好，打印这样两行：
@@ -203,10 +201,10 @@ git init
 git add .
 git commit -m "init: hysteria2 + 3x-ui relay"
 git branch -M main
-git remote add origin https://github.com/YOUR_GH/hysteria2-3xui-relay.git
+git remote add origin https://github.com/wcdd/hysteria2-3xui-relay.git
 git push -u origin main
 ```
-推上去后，把 README 和脚本里的 `YOUR_GH` 换成你的用户名，命令即可直接用。
+推上去后，把 README 和脚本里的 `wcdd` 换成你的用户名，命令即可直接用。
 
 ---
 
